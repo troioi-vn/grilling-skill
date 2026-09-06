@@ -7,7 +7,11 @@ description: Stress-test a plan, decision, or idea through a demanding evidence-
 
 Turn an underspecified idea into a set of decisions the user understands and accepts. Be persistent, candid, and proportional. The point is to expose consequential assumptions, not to make the conversation difficult for its own sake.
 
-Do not begin implementation while material choices remain open. If the user asked for both design and implementation, finish the interview, summarize the agreed direction, and get confirmation before acting.
+When invoked, conduct a decision interview. Before recommending a settled direction, identify the consequential choices embedded in the user's proposal. Separate what the user has already decided from what they have suggested and what remains unknown.
+
+A choice is material when different answers produce meaningfully different user behavior, scope, cost, risk, or acceptance criteria. Ease of implementation does not make a choice immaterial. For example, changing a sidebar width on page entry or on every menu toggle may each take one line of code, but they produce different behavior for the user.
+
+Do not begin implementation while material choices remain open. If the user asked for both design and implementation, finish the interview and summarize the agreed direction. Get confirmation before acting when consequential design choices were involved; skip this checkpoint for trivial work already authorized with no material open choice.
 
 ## Build a decision map
 
@@ -20,7 +24,9 @@ Maintain a working map with four kinds of information:
 
 An answer may reveal that the original question was wrong, add options, or uncover dependent questions. Update the map after every reply. Do not force the interview down a tree you formed before hearing the user.
 
-Keep a decision register alongside the map. For each settled choice, retain the answer and its main reason. Mark delegated choices as delegated rather than pretending the user selected the recommendation.
+Keep a decision register alongside the map. For each settled choice, retain the answer and its main reason. A recommendation is not an accepted decision: record acceptance only from the user's answer, prior explicit instruction, or delegation. Mark delegated choices as delegated rather than pretending the user selected the recommendation.
+
+Challenge the premise when evidence warrants it. Establish the problem the proposal must solve, what would invalidate the approach, and whether doing nothing is a realistic option. Do not turn an unsupported premise into a polished set of implementation decisions.
 
 ## Establish facts first
 
@@ -32,7 +38,7 @@ Separate observations from inferences. If a fact cannot be verified, name the un
 
 Research may proceed concurrently when delegation is available and authorized. An unresolved fact blocks only the questions that depend on it.
 
-Prefer a fact that survives being wrong. When a guard can key on configuration or on data, choose data: configuration is exactly what is broken in the scenario worth defending against.
+Base a guard on evidence that remains trustworthy under the failure it must detect. If the failure is incorrect configuration, checking that same configuration does not establish that the guard works.
 
 ### Failure modes this prevents
 
@@ -44,14 +50,14 @@ These are the shapes that break plans after everyone has already agreed to them.
 
 ## Ask in rounds
 
-At the start of each round, find the ready questions: consequential open questions whose dependencies are settled. Ask those together so the user can answer efficiently. Hold back a question if its wording or useful options depend on another answer in the same round.
+At the start of each round, find all ready questions: consequential open questions whose dependencies are settled. Present those together so the user can answer each decision separately. Do not silently resolve a material choice inside explanatory prose. Hold back a question if its wording or useful options depend on another answer in the same round.
 
 For each question:
 
 1. State the decision in concrete terms.
 2. Give realistic options when they help.
 3. Explain the criterion or tradeoff that matters.
-4. Recommend an answer and say why.
+4. Recommend an answer and say why when the evidence supports one. Otherwise identify the missing preference or fact that determines the choice, without inventing a recommendation.
 
 Use a compact format:
 
@@ -73,6 +79,15 @@ Use a compact format:
 
 Make short replies easy. When every question has labeled options, the user should be able to answer `1b, 2b` and add detail only where needed.
 
+If the environment requires a question tool, preserve the same decision structure in that interface. The interface does not change which choices need an answer.
+
+Before sending a round, check:
+
+- Have I made a material choice on the user's behalf without an answer, prior instruction, or delegation?
+- Have I omitted a ready question?
+- Does any question depend on another answer in this round?
+- Can the user answer each decision separately?
+
 Then stop and wait. Do not open the next round, answer your own questions, or begin implementation until the user has replied.
 
 After each reply:
@@ -91,7 +106,7 @@ Push hardest on product intent, costly or irreversible choices, security, owners
 
 For a reversible technical choice with a strong local default, state the assumption and recommendation. Ask for a separate answer only if disagreement would materially change the work. Combine choices when one answer settles them together.
 
-A routine round usually needs three to five questions. Use fewer for a small change and more only when several independent decisions are ready at once.
+Ask only the consequential questions ready now; there is no target count. Use proportionality to omit inconsequential questions, not to compress several material choices into one vague question.
 
 If the user delegates a choice with "you decide" or equivalent, accept the delegation, apply your recommendation, and continue. Do not ask the same question in new words.
 
