@@ -90,6 +90,8 @@ Before sending a round, check:
 
 Then stop and wait. Do not open the next round, answer your own questions, or begin implementation until the user has replied.
 
+When the interview spans threads, send each round to the coordinating thread and end your turn so a queued reply can start the next one. Use the same handoff for the settled summary when the coordinator plans to send a separate implementation go-ahead.
+
 After each reply:
 
 - record every answer actually given;
