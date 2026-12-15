@@ -24,7 +24,7 @@ Maintain a working map with four kinds of information:
 
 An answer may reveal that the original question was wrong, add options, or uncover dependent questions. Update the map after every reply. Do not force the interview down a tree you formed before hearing the user.
 
-Keep a decision register alongside the map. For each settled choice, retain the answer and its main reason. A recommendation is not an accepted decision: record acceptance only from the user's answer, prior explicit instruction, or delegation. Mark delegated choices as delegated rather than pretending the user selected the recommendation.
+Keep a decision register alongside the map. For each settled choice, retain the answer and its main reason. A recommendation is not an accepted decision: record acceptance only from the user's answer, prior explicit instruction, or delegation. Mark delegated choices as delegated rather than pretending the user selected the recommendation. Mark an assumption nobody objected to as assumed. Silence is not a decision.
 
 Challenge the premise when evidence warrants it. Establish the problem the proposal must solve, what would invalidate the approach, and whether doing nothing is a realistic option. Do not turn an unsupported premise into a polished set of implementation decisions.
 
@@ -77,24 +77,32 @@ Use a compact format:
    I recommend **b** because deletion is irreversible and rare.
 ```
 
-Make short replies easy. When every question has labeled options, the user should be able to answer `1b, 2b` and add detail only where needed.
+Make short replies easy. Give every question labeled options, including when another agent will answer, so `1b, 2b` is a complete reply. Continue the numbering across rounds so each number names one decision for the whole interview.
 
-If the environment requires a question tool, preserve the same decision structure in that interface. The interface does not change which choices need an answer.
+If one or two answers decide most of the scope, name them so the user knows where to spend attention.
+
+Put what the user needs to see in the question itself: the text, setting, or screen being decided, not only its name. If the environment requires a question tool, keep the recommendation and the tradeoff in the option descriptions. The interface does not change which choices need an answer.
+
+### State assumptions separately
+
+List the smaller choices you intend to make under **Assumptions** after the questions, so the user can object. An assumption must be reversible and have a strong local default. Check each one against the project's documented rules. Make it a numbered question instead if it contradicts a documented rule or changes permissions, existing data, or what someone must do at rollout. Do not place such a choice in a "baseline" or background paragraph.
 
 Before sending a round, check:
 
 - Have I made a material choice on the user's behalf without an answer, prior instruction, or delegation?
 - Have I omitted a ready question?
+- Does any assumption or background paragraph hide a material choice?
 - Does any question depend on another answer in this round?
 - Can the user answer each decision separately?
 
 Then stop and wait. Do not open the next round, answer your own questions, or begin implementation until the user has replied.
 
-When the interview spans threads, send each round to the coordinating thread and end your turn so a queued reply can start the next one. Use the same handoff for the settled summary when the coordinator plans to send a separate implementation go-ahead.
+When the interview spans threads, send each round to the coordinating thread and end your turn so a queued reply can start the next one. Use the same handoff for the settled summary when the coordinator plans to send a separate implementation go-ahead. Keep the full questions in your own thread too, so the answers there make sense later. Choices the coordinator makes for the user are delegated choices: list them as such in the summary.
 
 After each reply:
 
 - record every answer actually given;
+- check the answers against each other and against documented rules. If they conflict, or the user departs from your recommendation in a way that breaks something, show one concrete case and ask once. Otherwise accept the answer without reopening it;
 - keep unanswered questions open, even if the user discussed something adjacent;
 - revise questions whose premises changed;
 - research newly exposed facts;
@@ -114,11 +122,21 @@ If the user delegates a choice with "you decide" or equivalent, accept the deleg
 
 ## Finish with shared understanding
 
+Before you summarize, walk the agreed behavior through the cases below that apply. Settle what you can from the code and ask about the rest.
+
+- **Unfinished work:** what does the change interrupt or discard, such as a draft, an upload, or an open form?
+- **Existing records and settings:** what happens to them on the first deploy, and what starts any backfill?
+- **Other entry points:** which other screens, APIs, agents, or jobs reach the same rule?
+- **Stale state:** what happens to an approval, link, or open screen issued before the data changed?
+
+If one case keeps producing new examples, settle a general rule instead of listing the examples.
+
 Stop when no open question can materially change the result, risk, ownership, or definition of done. Summarize:
 
 - the intended outcome;
 - the material decisions and reasons;
-- delegated choices;
+- delegated choices and assumptions;
+- how the work will ship, such as a branch, a pull request, or a merge;
 - known uncertainties or follow-up checks;
 - the acceptance criteria.
 
